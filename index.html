@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Vellichor Haven — a quiet magical reading escape." />
+    <title>Vellichor Haven</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="music.css" />
+    <style>nav select{font:500 13px "Playfair Display",serif;color:#f8edd6;background:transparent;border:0;max-width:85px}nav select option{color:#28191b}nav input[type="range"]{width:58px;accent-color:#d79b57}</style>
+  </head>
+  <body data-theme="gryffindor">
+    <div class="sky" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Vellichor Haven home">Vellichor <em>Haven</em></a>
+      <button class="menu-button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav><a href="#read">Read</a><a href="#music">Music</a><a href="#letters">Letters</a><a href="#bouquet">Bouquet</a><select id="ambience" aria-label="Choose ambience"><option value="fire">Fire</option><option value="snow">Snow wind</option><option value="rain">Rain</option><option value="forest">Forest night</option></select><input id="volume" type="range" min="0" max="100" value="45" aria-label="Ambient volume" /><button class="sound-toggle" aria-label="Toggle ambient sound">♬ <span>Sound off</span></button></nav>
+    </header>
+
+    <main>
+      <section id="home" class="hero section-shell">
+        <p class="eyebrow">A quiet corner of the internet</p>
+        <h1>Let the world<br><i>wait.</i></h1>
+        <p class="lead">A soft place for stories, small feelings, and the sort of silence that feels like home.</p>
+        <a class="button" href="#read">Enter the haven <span>→</span></a>
+        <div class="quote">“Stay awhile. You are safe here.”</div>
+      </section>
+
+      <section class="mood-panel section-shell" aria-labelledby="mood-title">
+        <div><p class="eyebrow">How does your heart feel?</p><h2 id="mood-title">Choose a feeling.</h2></div>
+        <div class="mood-buttons">
+          <button data-mood="lonely">☾ Lonely</button><button data-mood="healing">✦ Healing</button><button data-mood="softlove">♡ Soft love</button><button data-mood="nostalgic">⌛ Nostalgic</button>
+        </div>
+      </section>
+
+      <section class="worlds section-shell" aria-labelledby="world-title">
+        <div class="section-heading"><p class="eyebrow">Choose your corner</p><h2 id="world-title">Tonight's world</h2></div>
+        <div class="world-grid">
+          <button class="world-card active" data-theme="gryffindor"><span>01</span><strong>Ember Common Room</strong><small>Firelight & old courage</small></button>
+          <button class="world-card" data-theme="camp"><span>02</span><strong>Camp Half-Blood</strong><small>Pines & starlit stories</small></button>
+          <button class="world-card" data-theme="narnia"><span>03</span><strong>Through the wardrobe</strong><small>Snowfall & wonder</small></button>
+          <button class="world-card" data-theme="academia"><span>04</span><strong>The Nocturne Library</strong><small>Rain & forgotten pages</small></button>
+        </div>
+      </section>
+
+      <section id="read" class="reading section-shell" aria-labelledby="reading-title">
+        <div class="section-heading"><p class="eyebrow">A thousand doorways</p><h2 id="reading-title">Find a story.</h2><p>Take only what you need. Leave a bookmark for later.</p></div>
+        <div class="library-links">
+          <a href="https://archiveofourown.org/" target="_blank" rel="noopener"><b>AO3</b><span>Archive of Our Own</span><i>↗</i></a>
+          <a href="https://www.wattpad.com/" target="_blank" rel="noopener"><b>W</b><span>Wattpad</span><i>↗</i></a>
+          <a href="https://www.gutenberg.org/" target="_blank" rel="noopener"><b>PG</b><span>Project Gutenberg</span><i>↗</i></a>
+          <a href="https://archive.org/" target="_blank" rel="noopener"><b>IA</b><span>Internet Archive</span><i>↗</i></a>
+          <a href="https://openlibrary.org/" target="_blank" rel="noopener"><b>OL</b><span>Open Library</span><i>↗</i></a>
+        </div>
+        <div class="bookmark"><span>♧</span><div><strong>Your little bookmark</strong><p id="bookmark-text">Nothing saved yet — the right story will find you.</p></div><button id="bookmark-button">Save this moment</button></div>
+      </section>
+
+      <section id="music" class="music section-shell" aria-labelledby="music-title">
+        <div class="section-heading"><p class="eyebrow">For the pages between pages</p><h2 id="music-title">Bring your own soundtrack.</h2><p>Paste a Spotify playlist, album, or track link. It will wait for you here.</p></div>
+        <div class="music-card">
+          <form id="spotify-form" class="spotify-form"><label for="spotify-url">Spotify link</label><div><input id="spotify-url" type="url" placeholder="https://open.spotify.com/playlist/..." required /><button class="button" type="submit">Set the mood</button></div><small id="spotify-status" aria-live="polite">Your link stays in this browser only.</small></form>
+          <div id="spotify-player" class="spotify-player" aria-live="polite"><p>♬<br><span>Your favorite songs have a seat by the fire.</span></p></div>
+          <button id="clear-spotify" class="clear-spotify" type="button">Remove playlist</button>
+        </div>
+      </section>
+
+      <section id="letters" class="letters section-shell" aria-labelledby="letters-title">
+        <div class="section-heading"><p class="eyebrow">Unsent, but not unheard</p><h2 id="letters-title">Letters corner</h2><p>Leave a note for a stranger who may need exactly these words.</p></div>
+        <div class="letter-layout">
+          <form class="letter-paper" id="letter-form"><label for="letter">Dear stranger,</label><textarea id="letter" maxlength="800" required placeholder="Write what you cannot carry alone…"></textarea><div class="letter-bottom"><span id="letter-count">0 / 800</span><button class="button" type="submit">Fold & leave it</button></div></form>
+          <article class="received-letter"><p class="wax">✦</p><p class="letter-copy" id="random-letter">“You made it through every difficult day before this one. I think that means something.”</p><button id="random-letter-button">Open another letter ↻</button></article>
+        </div>
+      </section>
+
+      <section id="bouquet" class="bouquet section-shell" aria-labelledby="bouquet-title">
+        <div class="section-heading"><p class="eyebrow">Make something gentle</p><h2 id="bouquet-title">A bouquet for today</h2><p>Pick flowers, place them in the vase, and keep the small beautiful thing you made.</p></div>
+        <div class="bouquet-layout"><div class="flower-tray" aria-label="Flower choices"><button draggable="true" data-flower="🌹">🌹</button><button draggable="true" data-flower="🌷">🌷</button><button draggable="true" data-flower="🌼">🌼</button><button draggable="true" data-flower="🪻">🪻</button><button draggable="true" data-flower="🌿">🌿</button><button draggable="true" data-flower="🌸">🌸</button></div><div class="vase" id="vase" aria-label="Your bouquet. Drop flowers here." tabindex="0"><div class="stems"></div><p>Drop flowers<br>into the vase</p></div></div>
+        <div class="bouquet-actions"><button id="save-bouquet">Keep this bouquet</button><button id="reset-bouquet">Begin again</button><span id="bouquet-message" aria-live="polite"></span></div>
+      </section>
+    </main>
+    <footer>Vellichor Haven <span>·</span> made for slow evenings</footer>
+    <script src="app.js"></script>
+  </body>
+</html>
